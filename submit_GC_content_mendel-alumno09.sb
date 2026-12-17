@@ -1,0 +1,19 @@
+#!/bin/bash
+#SBATCH -p hpc-bio-mendel
+#SBATCH --chdir=/home/alumno09/lab5-py-advan
+#SBATCH -J lab5-job
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=8
+#SBATCH --mail-type=END
+#SBATCH --mail-user=r.lopezmunoz@um.es
+
+module load anaconda/2025.06
+
+for nucleo in {1,2,4,8}; do
+  echo ""
+  echo "Empezando ejecucion con Nucleo(s): $nucleo"
+  time ipython ./GC_content-par-solution-alumno09.ipynb -- --numNuc $nucleo
+  echo "Terminado"
+  echo "-------------------"
+done
+module unload anaconda/2025.06
